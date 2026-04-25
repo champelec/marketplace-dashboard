@@ -322,7 +322,7 @@ with ch4:
 
 # ── Table: by SKU ────────────────────────────────────────────────────────────
 st.markdown("---")
-st.markdown("### Детальная таблица по SKU")
+st.markdown("Детальная таблица по SKU")
 
 by_sku = (
     df.groupby(["marketplace", "product_line", "sku", "product_name"])

@@ -16,7 +16,6 @@ import store
 # ─────────────────────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="Дашборд рекламы маркетплейсов",
-    page_icon="📊",
     layout="wide",
 )
 
@@ -40,11 +39,11 @@ st.markdown("""
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.title("📊 Реклама МП")
+    st.title("Реклама МП")
     st.divider()
 
     # ── File upload ───────────────────────────────────────────────────────────
-    st.subheader("📁 Загрузка данных")
+    st.subheader("Загрузка данных")
     uploaded_files = st.file_uploader(
         "Загрузите файлы отчётов",
         type=["xlsx", "xls", "csv"],
@@ -85,13 +84,13 @@ with st.sidebar:
     st.divider()
 
     # ── Plan settings ─────────────────────────────────────────────────────────
-    st.subheader("🎯 Плановые показатели")
+    st.subheader("Плановые показатели")
     plan_month = st.selectbox("Месяц плана", options=["Апрель 2026", "Май 2026", "Июнь 2026"])
     plan_spend = st.number_input("Плановый расход, ₽/мес", min_value=0, value=2_000_000, step=50_000, format="%d")
     plan_orders = st.number_input("Плановые заказы, шт/мес", min_value=0, value=500, step=10)
     plan_drr = st.number_input("Плановый ДРР, %", min_value=0.0, value=25.0, step=0.5)
 
-    if st.button("🗑 Очистить базу данных", use_container_width=True):
+    if st.button("Очистить базу данных", use_container_width=True):
         if st.session_state.get("confirm_clear"):
             store.clear()
             st.session_state.confirm_clear = False
@@ -106,13 +105,13 @@ with st.sidebar:
 df_all = store.load()
 
 if df_all.empty:
-    st.info("📭 Нет данных. Загрузите отчёты в боковой панели слева.")
+    st.info("Нет данных. Загрузите отчёты в боковой панели слева.")
     st.stop()
 
 df_all["date"] = pd.to_datetime(df_all["date"])
 
 # ── Filters ───────────────────────────────────────────────────────────────────
-st.markdown("## 📊 Дашборд эффективности рекламы")
+st.markdown("## Дашборд эффективности рекламы")
 
 col_f1, col_f2, col_f3, col_f4 = st.columns(4)
 
@@ -121,7 +120,7 @@ date_max = df_all["date"].max().date()
 
 with col_f1:
     date_range = st.date_input(
-        "📅 Период",
+        "Период",
         value=(date_min, date_max),
         min_value=date_min,
         max_value=date_max,
@@ -133,15 +132,15 @@ with col_f1:
 
 with col_f2:
     mp_opts = sorted(df_all["marketplace"].dropna().unique())
-    sel_mp = st.multiselect("🛒 Маркетплейс", mp_opts, default=mp_opts)
+    sel_mp = st.multiselect("Маркетплейс", mp_opts, default=mp_opts)
 
 with col_f3:
     pl_opts = sorted(df_all["product_line"].dropna().unique())
-    sel_pl = st.multiselect("📦 Продуктовая линейка", pl_opts, default=pl_opts)
+    sel_pl = st.multiselect("Продуктовая линейка", pl_opts, default=pl_opts)
 
 with col_f4:
     fmt_opts = sorted(df_all["format"].dropna().unique())
-    sel_fmt = st.multiselect("📣 Формат рекламы", fmt_opts, default=fmt_opts)
+    sel_fmt = st.multiselect("Формат рекламы", fmt_opts, default=fmt_opts)
 
 # Apply filters
 df = df_all.copy()
@@ -197,22 +196,22 @@ pct_orders = orders / plan_orders_period * 100 if plan_orders_period else None
 drr_delta = (drr - plan_drr) if (drr and plan_drr) else None
 
 # ── KPI tiles ────────────────────────────────────────────────────────────────
-st.markdown("### 📈 Ключевые метрики")
+st.markdown("### Ключевые метрики")
 
 kpi1, kpi2, kpi3, kpi4, kpi5, kpi6 = st.columns(6)
 
-kpi1.metric("💸 Расход", fmt_rub(spend),
+kpi1.metric("Расход", fmt_rub(spend),
             delta=f"{pct_spend:.0f}% от плана" if pct_spend else None,
             delta_color="normal")
-kpi2.metric("💰 Выручка", fmt_rub(revenue))
-kpi3.metric("🛍 Заказы", f"{orders:,}".replace(",", " "),
+kpi2.metric("Выручка", fmt_rub(revenue))
+kpi3.metric("Заказы", f"{orders:,}".replace(",", " "),
             delta=f"{pct_orders:.0f}% от плана" if pct_orders else None,
             delta_color="normal")
-kpi4.metric("📊 ДРР", fmt_pct(drr),
+kpi4.metric("ДРР", fmt_pct(drr),
             delta=f"{drr_delta:+.1f}% к плану" if drr_delta else None,
             delta_color="inverse")
-kpi5.metric("🖱 CPC", fmt_rub(cpc))
-kpi6.metric("👁 CPM", fmt_rub(cpm) if cpm else "—")
+kpi5.metric("CPC", fmt_rub(cpc))
+kpi6.metric("CPM", fmt_rub(cpm) if cpm else "—")
 
 
 # ── Alerts ────────────────────────────────────────────────────────────────────
@@ -233,7 +232,7 @@ if alerts:
 
 # ── Charts ────────────────────────────────────────────────────────────────────
 st.markdown("---")
-st.markdown("### 📉 Динамика по дням")
+st.markdown("###Динамика по дням")
 
 daily = (
     df.groupby("date")
@@ -273,7 +272,7 @@ with tab_drr:
 
 # ── Breakdown charts ─────────────────────────────────────────────────────────
 st.markdown("---")
-st.markdown("### 🔍 Разбивки")
+st.markdown("### Разбивки")
 
 ch1, ch2 = st.columns(2)
 
@@ -323,7 +322,7 @@ with ch4:
 
 # ── Table: by SKU ────────────────────────────────────────────────────────────
 st.markdown("---")
-st.markdown("### 📋 Детальная таблица по SKU")
+st.markdown("### Детальная таблица по SKU")
 
 by_sku = (
     df.groupby(["marketplace", "product_line", "sku", "product_name"])
@@ -372,7 +371,7 @@ st.dataframe(
 
 
 # ── Table: by campaign ───────────────────────────────────────────────────────
-with st.expander("📣 По кампаниям"):
+with st.expander("По кампаниям"):
     by_camp = (
         df.groupby(["marketplace", "format", "campaign_id", "campaign_name"])
         .agg(
@@ -400,7 +399,7 @@ with st.expander("📣 По кампаниям"):
 st.markdown("---")
 total_rows = len(df_all)
 st.caption(
-    f"📦 В базе данных: {total_rows} строк | "
+    f"В базе данных: {total_rows} строк | "
     f"Период фильтра: {d_from} – {d_to} | "
     f"Строк в выборке: {len(df)}"
 )
